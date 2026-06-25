@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Command Center</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <div class="w-64 bg-slate-950 p-6 flex flex-col justify-between hidden md:flex">
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <i class="fa-solid fa-terminal text-emerald-400 text-2xl"></i>
+                    <h1 class="text-xl font-bold tracking-wider">James CC</h1>
+                </div>
+                <nav class="space-y-4">
+                    <a href="#" class="flex items-center gap-3 px-4 py-2 bg-emerald-500/10 text-emerald-400 rounded-lg"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-900 rounded-lg"><i class="fa-solid fa-wallet"></i> Revenue</a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-900 rounded-lg"><i class="fa-solid fa-bullhorn"></i> Marketing</a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-900 rounded-lg"><i class="fa-solid fa-users"></i> Sales Team</a>
+                </nav>
+            </div>
+            <div class="text-xs text-slate-500">v1.0.0 &copy; James Command Center</div>
+        </div>
+
+        <div class="flex-1 flex flex-col overflow-y-auto">
+            <header class="bg-slate-950/50 backdrop-blur border-b border-slate-800 p-4 flex justify-between items-center px-8">
+                <h2 class="text-2xl font-bold text-white">James Command Center</h2>
+                <div class="flex items-center gap-4">
+                    <button class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 px-4 rounded-lg text-sm flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-excel"></i> Upload Excel Data
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-emerald-400">J</div>
+                </div>
+            </header>
+
+            <main class="p-8 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <p class="text-sm text-slate-400">Total Revenue</p>
+                        <h3 class="text-3xl font-bold text-emerald-400 mt-2">$142,384</h3>
+                        <span class="text-xs text-emerald-500"><i class="fa-solid fa-arrow-up"></i> +12% vs last month</span>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <p class="text-sm text-slate-400">Net Profit</p>
+                        <h3 class="text-3xl font-bold text-blue-400 mt-2">$58,920</h3>
+                        <span class="text-xs text-emerald-500"><i class="fa-solid fa-arrow-up"></i> +8% vs last month</span>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <p class="text-sm text-slate-400">Marketing Spend</p>
+                        <h3 class="text-3xl font-bold text-rose-400 mt-2">$24,150</h3>
+                        <span class="text-xs text-rose-500"><i class="fa-solid fa-arrow-down"></i> -4% optimization</span>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <p class="text-sm text-slate-400">AI Insights Run</p>
+                        <h3 class="text-3xl font-bold text-amber-400 mt-2">1,204</h3>
+                        <span class="text-xs text-amber-500">Active Agent Status</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <h4 class="text-lg font-semibold mb-4 text-slate-300">Monthly Revenue & Profit</h4>
+                        <canvas id="trendChart" class="w-full h-64"></canvas>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <h4 class="text-lg font-semibold mb-4 text-slate-300">Revenue by Channel</h4>
+                        <canvas id="channelChart" class="w-full h-64"></canvas>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Trend Chart Configuration
+        const ctx1 = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    { label: 'Revenue', data: [12000, 19000, 3000, 5000, 20000, 30000], backgroundColor: '#10b981' },
+                    { label: 'Profit', data: [7000, 11000, 1500, 2500, 12000, 18000], backgroundColor: '#3b82f6' }
+                ]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8' } } } }
+        });
+
+        // Channel Chart Configuration
+        const ctx2 = document.getElementById('channelChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Organic', 'Paid Ads', 'Referral', 'Social'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#0088FE', '#00C49F', '#FFBB28', '#FF8042']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#94a3b8' } } } }
+        });
+    </script>
+</body>
+</html>
